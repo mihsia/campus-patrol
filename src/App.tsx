@@ -354,6 +354,12 @@ function CampusPatrolApp() {
               try {
                 const brokerRes = await hubClient.issueAppToken(PATROL_APP_ID);
                 if (stopped || listenerGeneration !== generation) return;
+                const localProjectId = auth.app.options.projectId || '';
+                if (brokerRes.targetProjectId && localProjectId && brokerRes.targetProjectId !== localProjectId) {
+                  throw new Error(
+                    `跨專案憑證不符：帳號中心設定的目標專案為「${brokerRes.targetProjectId}」，但巡堂前端目前連線至「${localProjectId}」。請確認帳號中心系統註冊表與 Cloudflare 變數一致後重新整理。`
+                  );
+                }
                 await signInWithCustomToken(auth, brokerRes.customToken);
                 if (stopped || listenerGeneration !== generation) return;
 
