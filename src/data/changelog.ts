@@ -9,8 +9,8 @@ export interface ChangelogEntry {
   highlights?: string[];
 }
 
-export const CURRENT_APP_VERSION = 'v1.12';
-export const CURRENT_APP_DATE = '2026-11-28';
+export const CURRENT_APP_VERSION = 'v1.13';
+export const CURRENT_APP_DATE = '2026-11-29';
 
 export const CHANGELOG_CATEGORY_LABELS: Record<ChangelogCategory, string> = {
   feature: '新增功能',
@@ -24,6 +24,20 @@ export const CHANGELOG_CATEGORY_LABELS: Record<ChangelogCategory, string> = {
  * 每次系統修正或新增功能時，請於陣列最上方新增一筆紀錄並同步更新 CURRENT_APP_VERSION。
  */
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
+  {
+    version: 'v1.13',
+    date: '2026-11-29',
+    category: 'perf',
+    title: '獨立 Firebase 專案分家、資源大幅瘦身、按需分包優化與安全標頭強化',
+    summary:
+      '正式將巡堂業務資料庫獨立遷移至專屬 Firebase 專案（ltps-campus-patrol-73d3d）並同步換上新版巡堂檢核徽章；移除 5 個未使用的相依套件、將登入主視覺圖瘦身 79.6%，並將重型 PDF／Excel 解析器移出 PWA 初始預快取改採按需快取，同時補齊 HTTP 安全標頭與自動化安全檢查測試。',
+    highlights: [
+      'Firebase 專案完全獨立：遷移至 ltps-campus-patrol-73d3d（免費 Spark 方案＋(default) 資料庫），與財務預算專案徹底分離，並加上跨專案憑證比對診斷。',
+      '資源與 PWA 預快取大幅瘦身：登入頁背景圖由 946 KB 壓縮至 193 KB（-79.6%）、移除 5 個未使用套件、重型 pdf.worker／xlsx 改為按需 Runtime Cache，初始預快取量縮減超過 50%。',
+      '前端分包與按需載入：StaffView 移除靜態 xlsx 匯入改為點擊匯入時才載入，並切分 vendor-firebase-functions／vendor-firebase-core，正式建置零警告通過。',
+      '系統安全性強化與測試補齊：補齊 X-Frame-Options: DENY、Permissions-Policy、HSTS、靜態資源不可變快取與 rel="noopener noreferrer"，並新增 securityConfig.test.ts 自動化檢核。',
+    ],
+  },
   {
     version: 'v1.12',
     date: '2026-11-28',

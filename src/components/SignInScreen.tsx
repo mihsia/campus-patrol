@@ -259,7 +259,7 @@ export const AccessBlockedScreen: React.FC<AccessBlockedScreenProps> = ({
             <a
               href={hubUrl}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="font-semibold text-[#1E5C4B] underline underline-offset-2"
             >
               全校統一帳號管理中心

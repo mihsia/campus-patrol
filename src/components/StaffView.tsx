@@ -1,5 +1,4 @@
 import React, { useMemo } from 'react';
-import * as XLSX from 'xlsx';
 import { createAccountHubClient } from '@ltps/account-sdk/core';
 import { LtpsAccountManager } from '@ltps/account-sdk/react';
 import '@ltps/account-sdk/styles.css';
@@ -89,7 +88,7 @@ export const StaffView: React.FC<StaffViewProps> = ({
             <a
               href={ACCOUNT_HUB_URL}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-1 font-semibold underline underline-offset-2 hover:text-[#154236]"
             >
               前往全校統一帳號管理中心檢視我的跨系統權限
@@ -192,7 +191,6 @@ export const StaffView: React.FC<StaffViewProps> = ({
         client={hubClient}
         currentUid={hubUserUid}
         hubUrl={ACCOUNT_HUB_URL}
-        xlsxModule={XLSX}
         title="帳號管理"
         subtitle={
           isSuperAdmin

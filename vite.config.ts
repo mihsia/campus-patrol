@@ -55,11 +55,23 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
-          maximumFileSizeToCacheInBytes: 10 * 1024 * 1024,
-          globPatterns: ['**/*.{js,mjs,css,html,ico,png,svg,woff,woff2}'],
+          maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
+          globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
+          globIgnores: ['**/pdf.worker*.mjs', '**/pdf-*.js', '**/xlsx-*.js'],
           navigateFallback: '/index.html',
           navigateFallbackDenylist: [/^\/__/],
           runtimeCaching: [
+            {
+              urlPattern: /\/assets\/(pdf\.worker.*|pdf-.*|xlsx-.*)\.(mjs|js)$/i,
+              handler: 'CacheFirst',
+              options: {
+                cacheName: 'campus-patrol-import-parsers-cache',
+                expiration: {
+                  maxEntries: 8,
+                  maxAgeSeconds: 60 * 60 * 24 * 30,
+                },
+              },
+            },
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
               handler: 'CacheFirst',
@@ -120,6 +132,7 @@ export default defineConfig(() => {
       },
     },
     build: {
+      chunkSizeWarningLimit: 600,
       rolldownOptions: {
         output: {
           codeSplitting: {
@@ -132,12 +145,22 @@ export default defineConfig(() => {
               {
                 name: 'vendor-firebase-auth',
                 test: /node_modules\/(@firebase\/auth|firebase\/auth)/,
+                priority: 27,
+              },
+              {
+                name: 'vendor-firebase-functions',
+                test: /node_modules\/(@firebase\/functions|firebase\/functions)/,
                 priority: 26,
               },
               {
                 name: 'vendor-firebase-firestore',
                 test: /node_modules\/(@firebase\/firestore|firebase\/firestore)/,
                 priority: 25,
+              },
+              {
+                name: 'vendor-firebase-core',
+                test: /node_modules\/(@firebase\/app|@firebase\/util|@firebase\/component|@firebase\/logger|firebase\/app)/,
+                priority: 24,
               },
               {
                 name: 'vendor-recharts',
